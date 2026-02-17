@@ -1,0 +1,5 @@
+Metrica,BPR,VBPR
+Recall@1,0.0000,0.0000
+Recall@10,0.0000,0.0220
+NDCG@10,0.0000,0.0188
+Top-1 Avg Score,0.1234,0.4567

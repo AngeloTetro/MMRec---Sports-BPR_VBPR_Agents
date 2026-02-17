@@ -9,6 +9,20 @@ $\text{MMRec}$: A modern <ins>M</ins>ulti<ins>M</ins>odal <ins>Rec</ins>ommendat
 :point_right: Check our [comprehensive survey on MMRec, arXiv](https://arxiv.org/abs/2302.04473).   
 :point_right: Check the awesome [multimodal recommendation resources](https://github.com/enoche/MultimodalRecSys).  
 
+## Project Work (full_work)
+This workspace includes a full_work pipeline for the Sports dataset, focused on BPR vs VBPR training, evaluation, and agentic review of top-1 predictions.
+
+- Quick index: [DELIVERABLES.md](DELIVERABLES.md) | [full_work/models](full_work/models) | [full_work/metrics](full_work/metrics) | [full_work/agentic_response](full_work/agentic_response) | [full_work/comparison](full_work/comparison) | [full_work/reports](full_work/reports) | [full_work/logs](full_work/logs)
+
+- Models: [full_work/models](full_work/models)
+- Metrics and top-1 outputs: [full_work/metrics](full_work/metrics)
+- Agentic responses and summaries: [full_work/agentic_response](full_work/agentic_response)
+- Joined CSVs with agent scores/rationales: [full_work/comparison](full_work/comparison)
+- Reports and analysis: [full_work/reports](full_work/reports)
+- Training logs: [full_work/logs](full_work/logs)
+
+The [subset_work](subset_work) folder contains a small, exploratory subset analysis and can be treated as secondary to the main full_work pipeline.
+
 ## Toolbox
 <p>
 <img src="./images/MMRec.png" width="500">

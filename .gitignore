@@ -5,6 +5,14 @@ __pycache__/
 
 /data/baby/
 
+# GitHub 100 MB limit
+/data/Trained-Models-Logs/sports/model_sports.pth
+/data/sports/image_feat.npy
+/data/sports_subset/image_feat.npy
+
+# Report draft (not for commit)
+REPORT_INPUT.md
+
 # C extensions
 *.so
 

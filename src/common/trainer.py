@@ -14,6 +14,10 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 from time import time
+try:
+    from tqdm import tqdm
+except Exception:  # pragma: no cover - fallback if tqdm is unavailable
+    tqdm = None
 from logging import getLogger
 
 from utils.utils import get_local_time, early_stopping, dict2str
@@ -234,7 +238,12 @@ class Trainer(AbstractTrainer):
         Returns:
              (float, dict): best valid score and best valid result. If valid_data is None, it returns (-1, None)
         """
-        for epoch_idx in range(self.start_epoch, self.epochs):
+        use_progress = ('show_progress' in self.config) and bool(self.config['show_progress']) and tqdm is not None
+        epoch_iter = range(self.start_epoch, self.epochs)
+        if use_progress:
+            epoch_iter = tqdm(epoch_iter, desc=f"Training {self.config['model']}", ncols=100)
+
+        for epoch_idx in epoch_iter:
             # train
             training_start_time = time()
             self.model.pre_epoch_processing()
@@ -279,6 +288,22 @@ class Trainer(AbstractTrainer):
                         self.logger.info(update_output)
                     self.best_valid_result = valid_result
                     self.best_test_upon_valid = test_result
+                    
+                    # Save model checkpoint if requested
+                    if saved:
+                        os.makedirs(self.config['checkpoint_dir'], exist_ok=True)
+                        checkpoint_path = os.path.join(
+                            self.config['checkpoint_dir'],
+                            f"{self.config['model']}_{self.config['dataset']}_best_model.pth"
+                        )
+                        torch.save(self.model.state_dict(), checkpoint_path)
+                        self.logger.info(f'Model saved to: {checkpoint_path}')
+
+                if use_progress:
+                    epoch_iter.set_postfix({
+                        "train_loss": f"{self.train_loss_dict[epoch_idx]:.4f}",
+                        "valid_score": f"{valid_score:.4f}",
+                    })
 
                 if stop_flag:
                     stop_output = '+++++Finished training, best eval result in epoch %d' % \

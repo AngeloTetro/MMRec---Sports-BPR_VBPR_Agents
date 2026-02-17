@@ -1,0 +1,14 @@
+# Configuration for Sports Subset Dataset
+USER_ID_FIELD: userID
+ITEM_ID_FIELD: itemID
+TIME_FIELD: timestamp
+
+filter_out_cod_start_users: False
+
+inter_file_name: 'sports_subset.inter'
+
+# name of features
+vision_feature_file: 'image_feat.npy'
+text_feature_file: 'text_feat.npy'
+
+field_separator: "\t"
